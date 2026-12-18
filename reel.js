@@ -15,6 +15,8 @@
   const videos = items.map((item) => item.querySelector('video'));
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  // I helskärm ska karusellen ligga helt still, annars kan den byta/pausa klippet
+  const isFullscreen = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
   const pad = (v) => String(v).padStart(2, '0');
 
   // Färgpaletter (guld är din accentfärg), ett set per klipp
@@ -162,6 +164,7 @@
 
   function update() {
     ticking = false;
+    if (isFullscreen()) return;
     const gap = parseFloat(getComputedStyle(reel).columnGap) || 20;
     const center = reel.scrollLeft + reel.clientWidth / 2;
 
@@ -193,6 +196,8 @@
     if (i === active) return;
     active = i;
     items.forEach((item, k) => item.classList.toggle('is-active', k === active));
+    // Bara klippet i mitten har spelarknappar, så att man inte ser knappar som inte går att klicka på
+    videos.forEach((v, k) => { if (v) v.controls = k === active; });
     dots.forEach((dot, k) => dot.setAttribute('aria-current', String(k === active)));
     countEl.innerHTML = `<b>${pad(active + 1)}</b> / ${pad(n)}`;
     prevBtn.disabled = active === 0;
@@ -214,7 +219,7 @@
     if (!ticking) { ticking = true; requestAnimationFrame(update); }
     clearTimeout(settleTimer);
     settleTimer = setTimeout(() => {
-      if (down || reel.classList.contains('is-animating') || active < 0) return;
+      if (down || isFullscreen() || reel.classList.contains('is-animating') || active < 0) return;
       if (Math.abs(reel.scrollLeft - centerOf(active)) > 2) animateTo(centerOf(active));
     }, 160);
   }, { passive: true });
@@ -225,15 +230,19 @@
   let startX = 0;
   let startLeft = 0;
   let startActive = 0;
+  let dragThreshold = 5;
 
   reel.addEventListener('pointerdown', (e) => {
     if (e.pointerType !== 'mouse' || e.button !== 0) return; // touch svepar redan själv
+    if (isFullscreen()) return;
     // På klippet i mitten funkar dragning överallt utom spelarens knappfält längst ner
     const activeVideo = e.target.closest('.is-active video');
     if (activeVideo) {
       const r = activeVideo.getBoundingClientRect();
       if (e.clientY > r.bottom - 64) return;
     }
+    // Små handrörelser under ett klick på videon ska inte räknas som dragning
+    dragThreshold = activeVideo ? 24 : 5;
     down = true;
     dragged = false;
     startX = e.clientX;
@@ -244,7 +253,7 @@
   window.addEventListener('pointermove', (e) => {
     if (!down) return;
     const dx = e.clientX - startX;
-    if (!dragged && Math.abs(dx) > 5) {
+    if (!dragged && Math.abs(dx) > dragThreshold) {
       cancelAnimationFrame(anim);
       reel.classList.remove('is-animating');
       programmatic = false;
@@ -289,6 +298,7 @@
 
   /* ---------- Start ---------- */
   function init() {
+    if (isFullscreen()) return;
     reel.scrollLeft = centerOf(clamp(active, 0, n - 1));
     update();
   }
@@ -296,5 +306,18 @@
   init();
   window.addEventListener('load', init);
   window.addEventListener('resize', init);
+
+  // Tillbaka från helskärm: stanna på samma klipp
+  function onFullscreenChange() {
+    if (isFullscreen()) {
+      down = false;
+      dragged = false;
+      reel.classList.remove('is-dragging');
+    } else {
+      goTo(active);
+    }
+  }
+  document.addEventListener('fullscreenchange', onFullscreenChange);
+  document.addEventListener('webkitfullscreenchange', onFullscreenChange);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(init);
 })();

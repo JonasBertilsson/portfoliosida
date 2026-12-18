@@ -135,12 +135,12 @@
 }
 .work .reel.is-dragging { cursor: grabbing; user-select: none; scroll-snap-type: none; scroll-behavior: auto; }
 
-/* Klippens storlek = så stor som ryms. Större än förut. */
+/* Klippen är liggande (16:9) och så stora som ryms, med sidoklippen synliga i kanterna. */
 .work .reel .reel__item,
 .work .reel::before,
 .work .reel::after {
-  --card-h: min(calc(100cqh - 76px), 880px, calc((100cqw - 32px) * 14 / 9));
-  --card-w: calc(var(--card-h) * 9 / 14);
+  --card-h: min(calc(100cqh - 76px), 880px, calc(var(--card-max-w, 74cqw) * 9 / 16));
+  --card-w: calc(var(--card-h) * 16 / 9);
 }
 
 /* Tomrum så att första och sista klippet kan hamna mitt på skärmen */
@@ -186,6 +186,9 @@
 /* Sidoklipp: klicka för att flytta dem till mitten, inte starta direkt */
 .work .reel .reel__item:not(.is-active) video { pointer-events: none; }
 .work .reel .reel__item .reel__video video { -webkit-user-drag: none; }
+
+/* Visa hela bilden, beskär aldrig klippen */
+.work .reel .reel__video video { object-fit: contain; }
 
 /* ---------- Kontroller ---------- */
 .reel-ui {
@@ -274,6 +277,19 @@
   margin: 10px 0 0;
   font-size: 13px;
   color: var(--muted-dark);
+}
+
+/* Stående skärmar (mobil/surfplatta): nästan full bredd, och sektionen blir
+   bara så hög som klippen behöver */
+@media (max-aspect-ratio: 1/1) {
+  .work .work__stage { height: auto; min-height: 0; padding-bottom: 56px; }
+  .work .reel {
+    flex: none;
+    height: calc((100vw - 32px) * 9 / 16 + 76px);
+  }
+  .work .reel .reel__item,
+  .work .reel::before,
+  .work .reel::after { --card-max-w: calc(100cqw - 32px); }
 }
 
 @media (max-width: 640px) {
