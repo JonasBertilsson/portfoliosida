@@ -120,9 +120,10 @@ img { max-width: 100%; display: block; }
   100% { box-shadow: 0 0 0 0 rgba(201, 162, 75, 0); }
 }
 
-@media (max-width: 760px) {
-  .nav__status span:last-child { display: none; }
-  .nav__divider { display: none; }
+/* Klockan får inte plats bredvid menyn på surfplattor och smala fönster */
+@media (max-width: 1100px) {
+  .nav { grid-template-columns: auto minmax(0, 1fr); }
+  .nav__status { display: none; }
 }
 
 .nav__links {
