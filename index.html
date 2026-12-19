@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="reel.css">
 <link rel="stylesheet" href="blend.css">
 <link rel="stylesheet" href="project.css">
+<link rel="stylesheet" href="hero.css">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=2">
@@ -43,8 +44,8 @@
 
     <nav class="nav__links" aria-label="Sidnavigering">
       <a href="#hero" data-target="hero">Start</a>
-      <a href="#work" data-target="work">Arbete</a>
       <a href="#project" data-target="project">Projekt</a>
+      <a href="#work" data-target="work">Arbete</a>
       <a href="#about" data-target="about">Om</a>
       <a href="#contact" data-target="contact">Kontakt</a>
     </nav>
@@ -59,11 +60,40 @@
         <div class="hero__glow hero__glow--2"></div>
         <div class="hero__grain"></div>
       </div>
-      <div class="hero__content">
-        <p class="hero__eyebrow">Videoredigering &amp; filmskapande — Linköping, Sverige</p>
-        <h1 class="hero__title">Jag klipper råmaterial<br>till berättelser man <em>känner.</em></h1>
-        <a href="#work" class="hero__scroll">Se klipp<span aria-hidden="true">↓</span></a>
+      <!-- Ligger direkt i .hero så att den kan blandas med ljuset bakom sidan -->
+      <video class="hero__video" src="videos/hero.mp4" loop playsinline preload="auto" aria-label="Bakgrundsvideo med utdrag ur mina projekt"></video>
+      <h1 class="hero__title">Jag klipper råmaterial<br>till berättelser man <em>känner.</em></h1>
+      <a href="#work" class="hero__more">Se klipp<span aria-hidden="true">↓</span></a>
+      <div class="hero__controls">
+        <button type="button" data-hero="sound"></button>
+        <button type="button" data-hero="play"></button>
       </div>
+    </section>
+
+    <!-- PROJEKT: StillsDeck -->
+    <section id="project" class="project">
+      <div class="project__text reveal">
+        <span class="eyebrow eyebrow--dark">Eget projekt</span>
+        <h2 class="project__title">StillsDeck</h2>
+        <p class="project__lead">
+          Vissa filmer minns man som en enda bild. På StillsDeck samlar
+          jag bildrutorna som stannat kvar hos mig, från stumfilm till
+          de senaste årens filmer.
+        </p>
+        <p class="project__body">
+          Det är ett bildarkiv för filmskapare, fotografer och alla som
+          älskar hur film ser ut. Sök på en film, välj genre eller
+          årtionde, eller låt slumpen bestämma.
+        </p>
+        <a href="https://www.stillsdeck.com" target="_blank" rel="noopener" class="project__cta">
+          Besök stillsdeck.com<span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <!-- Samma länk som knappen, så den hoppas över för tangentbord och skärmläsare -->
+      <a href="https://www.stillsdeck.com" target="_blank" rel="noopener" class="project__shot reveal" tabindex="-1" aria-hidden="true">
+        <img src="bilder/stillsdeck.webp" width="1600" height="1000" alt="" loading="lazy" decoding="async">
+      </a>
     </section>
 
     <!-- WORK -->
@@ -112,32 +142,6 @@
       </div>
     </section>
 
-    <!-- PROJEKT: StillsDeck -->
-    <section id="project" class="project">
-      <div class="project__text reveal">
-        <span class="eyebrow eyebrow--dark">Eget projekt</span>
-        <h2 class="project__title">StillsDeck</h2>
-        <p class="project__lead">
-          Vissa filmer minns man som en enda bild. På StillsDeck samlar
-          jag bildrutorna som stannat kvar hos mig, från stumfilm till
-          de senaste årens filmer.
-        </p>
-        <p class="project__body">
-          Det är ett bildarkiv för filmskapare, fotografer och alla som
-          älskar hur film ser ut. Sök på en film, välj genre eller
-          årtionde, eller låt slumpen bestämma.
-        </p>
-        <a href="https://www.stillsdeck.com" target="_blank" rel="noopener" class="project__cta">
-          Besök stillsdeck.com<span aria-hidden="true">↗</span>
-        </a>
-      </div>
-
-      <!-- Samma länk som knappen, så den hoppas över för tangentbord och skärmläsare -->
-      <a href="https://www.stillsdeck.com" target="_blank" rel="noopener" class="project__shot reveal" tabindex="-1" aria-hidden="true">
-        <img src="bilder/stillsdeck.webp" width="1600" height="1000" alt="" loading="lazy" decoding="async">
-      </a>
-    </section>
-
     <!-- ABOUT -->
     <section id="about" class="about">
       <span class="eyebrow eyebrow--dark reveal">Om mig</span>
@@ -180,5 +184,6 @@
   <script src="script.js"></script>
   <script src="reel.js"></script>
   <script src="blend.js"></script>
+  <script src="hero.js"></script>
 </body>
 </html>
