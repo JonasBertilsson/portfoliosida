@@ -10,7 +10,7 @@
   const heroContent = document.querySelector('.hero__content');
   const aboutText = document.querySelector('.about__text');
   const facts = document.querySelector('.about__facts');
-  const sections = Array.from(document.querySelectorAll('.hero, .about, .contact'));
+  const sections = Array.from(document.querySelectorAll('.hero, .project, .about, .contact'));
 
   /* ---------- Ett gemensamt ljus bakom hela sidan ---------- */
   const work = document.querySelector('.work');
@@ -161,7 +161,7 @@
     }
   }, { passive: true });
   document.documentElement.addEventListener('mouseleave', () => glow.classList.remove('is-on'));
-  document.querySelectorAll('.about__facts li').forEach((card) => {
+  document.querySelectorAll('.about__facts li, .project__shot').forEach((card) => {
     card.addEventListener('pointermove', (e) => {
       const r = card.getBoundingClientRect();
       card.style.setProperty('--ry', `${(((e.clientX - r.left) / r.width - 0.5) * 18).toFixed(1)}deg`);
