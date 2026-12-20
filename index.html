@@ -6,6 +6,20 @@
   <title>Jonas Bertilsson | Videoredigering, motion graphics och 3D</title>
   <meta name="description" content="Jonas Bertilsson. Videoredigering i DaVinci Resolve samt motion graphics och 3D i Blender. Baserad i Linköping." />
 
+  <link rel="canonical" href="https://jonasbertilsson.se/" />
+  <meta name="theme-color" content="#F7F6F2" />
+
+  <!-- Förhandsvisning när sidan delas -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="sv_SE" />
+  <meta property="og:url" content="https://jonasbertilsson.se/" />
+  <meta property="og:title" content="Jonas Bertilsson | Videoredigering, motion graphics och 3D" />
+  <meta property="og:description" content="Videoredigering i DaVinci Resolve samt motion graphics och 3D i Blender. Baserad i Linköping." />
+  <meta property="og:image" content="https://jonasbertilsson.se/bilder/delningsbild.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=2" />
@@ -36,7 +50,7 @@
       --bg-subtle: #EFEDE7;
       --ink: #111111;
       --ink-muted: #5C5B57;
-      --ink-faint: #8C8B85;
+      --ink-faint: #6C6B65;
       --hairline: #E2E0D8;
       --hairline-dark: rgba(247, 246, 242, 0.14);
 
@@ -66,6 +80,7 @@
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: 28px;
       font-size: 16px;
       background-color: var(--bg);
       color: var(--ink);
@@ -156,7 +171,6 @@
       align-items: center;
       gap: 0.35em;
       transition: transform 0.48s var(--ease-out-expo);
-      will-change: transform;
     }
 
     .roll-text--clone {
@@ -229,7 +243,6 @@
       transform: translateY(110%);
       opacity: 0;
       transition: transform 0.95s var(--ease-out-expo), opacity 0.7s ease;
-      will-change: transform, opacity;
     }
 
     body.is-loaded .line-reveal {
@@ -246,7 +259,6 @@
       opacity: 0;
       transform: translateY(18px);
       transition: opacity 0.75s var(--ease-out-expo), transform 0.75s var(--ease-out-expo);
-      will-change: opacity, transform;
     }
 
     .reveal.is-visible {
@@ -259,6 +271,9 @@
     .reveal-d3 { transition-delay: 0.21s; }
 
     @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
       .line-reveal, .reveal {
         opacity: 1 !important;
         transform: none !important;
@@ -387,10 +402,14 @@
       opacity: 0;
       pointer-events: none;
       transform: translateY(-10px);
-      transition: opacity 0.35s var(--ease-out-expo), transform 0.35s var(--ease-out-expo);
+      visibility: hidden;
+      overflow-y: auto;
+      transition: opacity 0.35s var(--ease-out-expo), transform 0.35s var(--ease-out-expo), visibility 0s linear 0.35s;
     }
 
     .mobile-menu.is-open {
+      visibility: visible;
+      transition-delay: 0s;
       opacity: 1;
       pointer-events: auto;
       transform: translateY(0);
@@ -621,54 +640,17 @@
       margin-bottom: 1rem;
     }
 
-    /* Sleek fallback behind video (visible in preview when local mp4 isn't loaded) */
-    .case-fallback {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 1.25rem 1.35rem;
-      background: radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.07), transparent 55%), #141413;
-      color: var(--dark-ink);
-      z-index: 1;
-    }
-
-    .case-fallback-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.76rem;
-      color: var(--dark-muted);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .case-fallback-center {
-      font-size: clamp(1.25rem, 2.2vw, 1.75rem);
-      font-weight: 500;
-      letter-spacing: -0.03em;
-      color: rgba(247, 246, 242, 0.85);
-    }
-
-    .case-fallback-file {
-      font-size: 0.75rem;
-      color: var(--dark-muted);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    }
-
-    /* Still frame from the MP4 on top of fallback (plays only in the lightbox) */
-    .case-video {
+    /* Still image. The video itself is loaded only when the lightbox opens */
+    .case-still {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      z-index: 2;
       transition: transform 0.75s var(--ease-out-expo);
-      will-change: transform;
     }
 
-    .case-card:hover .case-video {
+    .case-card:hover .case-still {
       transform: scale(1.035);
     }
 
@@ -1131,10 +1113,13 @@
       padding: clamp(1rem, 3vw, 2rem);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.3s var(--ease-out-expo);
+      visibility: hidden;
+      transition: opacity 0.3s var(--ease-out-expo), visibility 0s linear 0.3s;
     }
 
     .modal-backdrop.is-open {
+      visibility: visible;
+      transition-delay: 0s;
       opacity: 1;
       pointer-events: auto;
     }
@@ -1323,6 +1308,7 @@
       color: var(--dark-muted);
     }
   </style>
+  <noscript><style>.reveal, .line-reveal { opacity: 1; transform: none; }</style></noscript>
 </head>
 <body>
 
@@ -1499,7 +1485,7 @@
         </div>
 
         <div class="work-grid">
-          <!-- Korten visar en stillbild ur varje video. Siffran efter #t= är vilken sekund bilden tas från. -->
+          <!-- Korten visar en stillbild från mappen bilder. Videon laddas först när man trycker på Spela. -->
           <!-- 01/05 DaVinci Studio -->
           <article class="case-card reveal" tabindex="0" role="button" aria-label="Spela DaVinci Studio"
             data-title="DaVinci Studio"
@@ -1507,15 +1493,7 @@
             data-desc="Motion graphics-reklam som visar vad som ingår i DaVinci Resolve Studio."
             data-src="videos/projekt1.mp4">
             <div class="case-visual">
-              <div class="case-fallback">
-                <div class="case-fallback-top">
-                  <span>01/05</span>
-                  <span>Motion Graphics / Reklam</span>
-                </div>
-                <div class="case-fallback-center">DaVinci Studio</div>
-                <div class="case-fallback-file">videos/projekt1.mp4</div>
-              </div>
-              <video class="case-video" src="videos/projekt1.mp4#t=1" preload="metadata" muted playsinline tabindex="-1" aria-hidden="true"></video>
+              <img class="case-still" src="bilder/projekt1.webp" width="1200" height="675" alt="" loading="lazy" decoding="async" />
               <span class="case-play-badge">
                 <svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor"><path d="M2.5 1.5L10.5 6L2.5 10.5V1.5Z"/></svg>
                 <span>Spela</span>
@@ -1538,15 +1516,7 @@
             data-desc="Kinetisk typografi och motion graphics-montage om Valorant."
             data-src="videos/projekt2.mp4">
             <div class="case-visual">
-              <div class="case-fallback">
-                <div class="case-fallback-top">
-                  <span>02/05</span>
-                  <span>Kinetic Typography</span>
-                </div>
-                <div class="case-fallback-center">Valorant</div>
-                <div class="case-fallback-file">videos/projekt2.mp4</div>
-              </div>
-              <video class="case-video" src="videos/projekt2.mp4#t=1" preload="metadata" muted playsinline tabindex="-1" aria-hidden="true"></video>
+              <img class="case-still" src="bilder/projekt2.webp" width="1200" height="675" alt="" loading="lazy" decoding="async" />
               <span class="case-play-badge">
                 <svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor"><path d="M2.5 1.5L10.5 6L2.5 10.5V1.5Z"/></svg>
                 <span>Spela</span>
@@ -1569,15 +1539,7 @@
             data-desc="Rörlig lyric typography-video till Yung Leans Ginseng Strip."
             data-src="videos/projekt3.mp4">
             <div class="case-visual">
-              <div class="case-fallback">
-                <div class="case-fallback-top">
-                  <span>03/05</span>
-                  <span>Lyric Video / Typography</span>
-                </div>
-                <div class="case-fallback-center">Yung Lean, Ginseng Strip</div>
-                <div class="case-fallback-file">videos/projekt3.mp4</div>
-              </div>
-              <video class="case-video" src="videos/projekt3.mp4#t=2.4" preload="metadata" muted playsinline tabindex="-1" aria-hidden="true"></video>
+              <img class="case-still" src="bilder/projekt3.webp" width="1200" height="675" alt="" loading="lazy" decoding="async" />
               <span class="case-play-badge">
                 <svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor"><path d="M2.5 1.5L10.5 6L2.5 10.5V1.5Z"/></svg>
                 <span>Spela</span>
@@ -1600,15 +1562,7 @@
             data-desc="Motion graphics-reklam framtagen för Maxpa."
             data-src="videos/projekt4.mp4">
             <div class="case-visual">
-              <div class="case-fallback">
-                <div class="case-fallback-top">
-                  <span>04/05</span>
-                  <span>Motion Graphics / Reklam</span>
-                </div>
-                <div class="case-fallback-center">Maxpa</div>
-                <div class="case-fallback-file">videos/projekt4.mp4</div>
-              </div>
-              <video class="case-video" src="videos/projekt4.mp4#t=1" preload="metadata" muted playsinline tabindex="-1" aria-hidden="true"></video>
+              <img class="case-still" src="bilder/projekt4.webp" width="1200" height="675" alt="" loading="lazy" decoding="async" />
               <span class="case-play-badge">
                 <svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor"><path d="M2.5 1.5L10.5 6L2.5 10.5V1.5Z"/></svg>
                 <span>Spela</span>
@@ -1631,15 +1585,7 @@
             data-desc="Montage på en fyrhjuling klippt ihop från flera olika drönarklipp."
             data-src="videos/projekt5.mp4">
             <div class="case-visual">
-              <div class="case-fallback">
-                <div class="case-fallback-top">
-                  <span>05/05</span>
-                  <span>Klippning / Drönarmontage</span>
-                </div>
-                <div class="case-fallback-center">Fyrhjuling</div>
-                <div class="case-fallback-file">videos/projekt5.mp4</div>
-              </div>
-              <video class="case-video" src="videos/projekt5.mp4#t=16.2" preload="metadata" muted playsinline tabindex="-1" aria-hidden="true"></video>
+              <img class="case-still" src="bilder/projekt5.webp" width="1600" height="900" alt="" loading="lazy" decoding="async" />
               <span class="case-play-badge">
                 <svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor"><path d="M2.5 1.5L10.5 6L2.5 10.5V1.5Z"/></svg>
                 <span>Spela</span>
@@ -1935,26 +1881,26 @@
       <form id="bookingForm" novalidate>
         <div class="form-group">
           <span class="form-label">Typ av projekt</span>
-          <div class="chip-group" id="projectTypeChips">
-            <button type="button" class="chip is-selected" data-value="Videoredigering">Videoredigering</button>
-            <button type="button" class="chip" data-value="Motion Graphics">Motion Graphics</button>
-            <button type="button" class="chip" data-value="3D / Blender">3D / Blender</button>
-            <button type="button" class="chip" data-value="Annat">Annat</button>
+          <div class="chip-group" id="projectTypeChips" role="group" aria-label="Typ av projekt">
+            <button type="button" class="chip is-selected" aria-pressed="true" data-value="Videoredigering">Videoredigering</button>
+            <button type="button" class="chip" aria-pressed="false" data-value="Motion Graphics">Motion Graphics</button>
+            <button type="button" class="chip" aria-pressed="false" data-value="3D / Blender">3D / Blender</button>
+            <button type="button" class="chip" aria-pressed="false" data-value="Annat">Annat</button>
           </div>
         </div>
 
         <div class="form-group">
           <span class="form-label">Tid som passar bäst</span>
-          <div class="chip-group" id="timeSlotChips">
-            <button type="button" class="chip is-selected" data-value="Förmiddag">Förmiddag</button>
-            <button type="button" class="chip" data-value="Eftermiddag">Eftermiddag</button>
-            <button type="button" class="chip" data-value="Flexibel">Flexibel</button>
+          <div class="chip-group" id="timeSlotChips" role="group" aria-label="Tid som passar bäst">
+            <button type="button" class="chip is-selected" aria-pressed="true" data-value="Förmiddag">Förmiddag</button>
+            <button type="button" class="chip" aria-pressed="false" data-value="Eftermiddag">Eftermiddag</button>
+            <button type="button" class="chip" aria-pressed="false" data-value="Flexibel">Flexibel</button>
           </div>
         </div>
 
         <div class="form-group">
           <label class="form-label" for="bookingName">Ditt namn</label>
-          <input class="form-input" type="text" id="bookingName" placeholder="Namn" required />
+          <input class="form-input" type="text" id="bookingName" placeholder="Namn" autocomplete="name" aria-describedby="bookingError" required />
         </div>
 
         <div class="form-group">
@@ -1962,7 +1908,7 @@
           <textarea class="form-input" id="bookingMsg" placeholder="Berätta kort vad du behöver hjälp med."></textarea>
         </div>
 
-        <p class="form-error" id="bookingError">Skriv gärna ditt namn innan du går vidare.</p>
+        <p class="form-error" id="bookingError" role="alert">Skriv gärna ditt namn innan du går vidare.</p>
 
         <button type="submit" class="btn btn--primary" style="width: 100%;">Öppna i e-postprogram</button>
       </form>
@@ -1985,7 +1931,7 @@
       </div>
 
       <div class="lightbox-stage">
-        <video class="lightbox-video" id="lightboxVideo" controls playsinline></video>
+        <video class="lightbox-video" id="lightboxVideo" controls playsinline preload="none"></video>
       </div>
 
       <div class="lightbox-footer">
@@ -2064,6 +2010,7 @@
       var mobileMenu = document.getElementById('mobileMenu');
       function setMobileMenu(open) {
         menuToggle.setAttribute('aria-expanded', String(open));
+        menuToggle.setAttribute('aria-label', open ? 'Stäng meny' : 'Öppna meny');
         mobileMenu.setAttribute('aria-hidden', String(!open));
         mobileMenu.classList.toggle('is-open', open);
         document.body.style.overflow = open ? 'hidden' : '';
@@ -2073,6 +2020,10 @@
       });
       document.querySelectorAll('.mobile-link').forEach(function (link) {
         link.addEventListener('click', function () { setMobileMenu(false); });
+      });
+      /* Close the menu if the window grows to desktop size while it is open */
+      window.matchMedia('(min-width: 961px)').addEventListener('change', function (e) {
+        if (e.matches && mobileMenu.classList.contains('is-open')) setMobileMenu(false);
       });
 
       /* 5. FAQ Accordion */
@@ -2092,36 +2043,60 @@
         });
       });
 
-      /* 6. Copy email button (using document.execCommand for iframe compatibility) */
+      /* 6. Copy email button */
       var copyBtn = document.getElementById('copyEmailBtn');
       var copyTimer = null;
+      var emailAddress = 'Jonas.andaman@gmail.com';
+      function showCopyResult(ok) {
+        copyBtn.textContent = ok ? 'Kopierad!' : 'Kunde inte kopiera';
+        clearTimeout(copyTimer);
+        copyTimer = setTimeout(function () {
+          copyBtn.textContent = 'Kopiera e-post';
+        }, 2200);
+      }
+      function copyFallback() {
+        var temp = document.createElement('textarea');
+        temp.value = emailAddress;
+        temp.setAttribute('readonly', '');
+        temp.style.position = 'fixed';
+        temp.style.left = '-9999px';
+        document.body.appendChild(temp);
+        temp.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(temp);
+        copyBtn.focus();
+        showCopyResult(ok);
+      }
       copyBtn.addEventListener('click', function () {
-        try {
-          var temp = document.createElement('textarea');
-          temp.value = 'Jonas.andaman@gmail.com';
-          temp.setAttribute('readonly', '');
-          temp.style.position = 'fixed';
-          temp.style.left = '-9999px';
-          document.body.appendChild(temp);
-          temp.select();
-          document.execCommand('copy');
-          document.body.removeChild(temp);
-          copyBtn.textContent = 'Kopierad!';
-          clearTimeout(copyTimer);
-          copyTimer = setTimeout(function () {
-            copyBtn.textContent = 'Kopiera e-post';
-          }, 2200);
-        } catch (e) {
-          copyBtn.textContent = 'Jonas.andaman@gmail.com';
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(emailAddress).then(function () { showCopyResult(true); }, copyFallback);
+        } else {
+          copyFallback();
         }
       });
 
-      /* 7. Hide broken preview videos gracefully so the dark fallback stays visible in Preview */
-      document.querySelectorAll('.case-video').forEach(function (vid) {
-        vid.addEventListener('error', function () {
-          vid.style.display = 'none';
-        });
-      });
+      /* 7. Shared modal behaviour: lock the page behind, move focus in and back out */
+      var pageParts = [document.querySelector('.site-header'), document.querySelector('main'), mobileMenu];
+      var lastFocused = null;
+      function openModal(modal, closeBtn) {
+        lastFocused = document.activeElement;
+        setMobileMenu(false);
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        pageParts.forEach(function (part) { part.inert = true; });
+        document.body.style.overflow = 'hidden';
+        closeBtn.focus({ preventScroll: true });
+      }
+      function closeModal(modal) {
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        pageParts.forEach(function (part) { part.inert = false; });
+        document.body.style.overflow = '';
+        var target = lastFocused && mobileMenu.contains(lastFocused) ? menuToggle : lastFocused;
+        if (target) target.focus({ preventScroll: true });
+        lastFocused = null;
+      }
 
       /* 8. Booking Modal */
       var bookingModal = document.getElementById('bookingModal');
@@ -2138,8 +2113,10 @@
           chip.addEventListener('click', function () {
             container.querySelectorAll('.chip').forEach(function (c) {
               c.classList.remove('is-selected');
+              c.setAttribute('aria-pressed', 'false');
             });
             chip.classList.add('is-selected');
+            chip.setAttribute('aria-pressed', 'true');
             onSelect(chip.dataset.value);
           });
         });
@@ -2149,16 +2126,11 @@
       setupChips('timeSlotChips', function (val) { selectedTime = val; });
 
       function openBookingModal() {
-        setMobileMenu(false);
-        bookingModal.classList.add('is-open');
-        bookingModal.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
+        openModal(bookingModal, closeBookingBtn);
       }
 
       function closeBookingModal() {
-        bookingModal.classList.remove('is-open');
-        bookingModal.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
+        closeModal(bookingModal);
       }
 
       document.querySelectorAll('.js-open-booking').forEach(function (btn) {
@@ -2169,13 +2141,21 @@
         if (e.target === bookingModal) closeBookingModal();
       });
 
+      var bookingName = document.getElementById('bookingName');
+      bookingName.addEventListener('input', function () {
+        bookingError.classList.remove('is-visible');
+        bookingName.removeAttribute('aria-invalid');
+      });
+
       bookingForm.addEventListener('submit', function (e) {
         e.preventDefault();
-        var name = document.getElementById('bookingName').value.trim();
+        var name = bookingName.value.trim();
         var msg = document.getElementById('bookingMsg').value.trim();
 
         if (!name) {
           bookingError.classList.add('is-visible');
+          bookingName.setAttribute('aria-invalid', 'true');
+          bookingName.focus();
           return;
         }
         bookingError.classList.remove('is-visible');
@@ -2193,7 +2173,7 @@
           bodyLines.push('Meddelande: ' + msg);
         }
 
-        window.location.href = 'mailto:Jonas.andaman@gmail.com?subject=' + subject + '&body=' + encodeURIComponent(bodyLines.join('\n'));
+        window.location.href = 'mailto:Jonas.andaman@gmail.com?subject=' + subject + '&body=' + encodeURIComponent(bodyLines.join('\r\n'));
       });
 
       /* 9. Video Lightbox Modal */
@@ -2208,12 +2188,10 @@
         videoModalTitle.textContent = card.dataset.title || 'Projekt';
         videoModalCategory.textContent = card.dataset.category || '';
         videoModalDesc.textContent = card.dataset.desc || '';
+        lightboxVideo.poster = card.querySelector('.case-still').getAttribute('src');
         lightboxVideo.src = card.dataset.src || '';
-        lightboxVideo.currentTime = 0;
 
-        videoModal.classList.add('is-open');
-        videoModal.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
+        openModal(videoModal, closeVideoBtn);
 
         var playPromise = lightboxVideo.play();
         if (playPromise !== undefined) {
@@ -2225,10 +2203,14 @@
         lightboxVideo.pause();
         lightboxVideo.removeAttribute('src');
         lightboxVideo.load();
-        videoModal.classList.remove('is-open');
-        videoModal.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
+        closeModal(videoModal);
       }
+
+      lightboxVideo.addEventListener('error', function () {
+        if (lightboxVideo.getAttribute('src')) {
+          videoModalDesc.textContent = 'Videon kunde inte laddas. Kontrollera din anslutning och försök igen.';
+        }
+      });
 
       document.querySelectorAll('.case-card').forEach(function (card) {
         card.addEventListener('click', function () { openVideoModal(card); });
@@ -2250,6 +2232,10 @@
         if (e.key === 'Escape') {
           if (bookingModal.classList.contains('is-open')) closeBookingModal();
           if (videoModal.classList.contains('is-open')) closeVideoModal();
+          if (mobileMenu.classList.contains('is-open')) {
+            setMobileMenu(false);
+            menuToggle.focus();
+          }
         }
       });
     })();
