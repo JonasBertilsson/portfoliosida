@@ -719,13 +719,6 @@
       }
     }
 
-    .case-desc {
-      font-size: 0.94rem;
-      color: var(--ink-muted);
-      line-height: 1.55;
-      max-width: 56ch;
-    }
-
     /* ==========================================================================
        6b. EGET PROJEKT (STILLSDECK.COM)
        ========================================================================== */
@@ -759,6 +752,10 @@
     @media (max-width: 780px) {
       .side-project-inner {
         grid-template-columns: 1fr;
+      }
+      /* The arrow shows as an emoji on phones */
+      .ext-arrow {
+        display: none;
       }
     }
 
@@ -1425,7 +1422,7 @@
 
         <p class="hero-lead line-mask">
           <span class="line-reveal line-reveal--d3">
-            Jag klipper i DaVinci Resolve och bygger motion graphics och 3D i Blender. Baserad i Linköping och jobbar med projekt på distans och på plats.
+            Klippning i DaVinci Resolve, motion graphics och 3D i Blender. Baserad i Linköping.
           </span>
         </p>
 
@@ -1453,23 +1450,12 @@
         <div class="marquee-track">
           <span class="marquee-item">Videoredigering <span aria-hidden="true">•</span></span>
           <span class="marquee-item">Motion Graphics <span aria-hidden="true">•</span></span>
-          <span class="marquee-item">Kinetisk typografi <span aria-hidden="true">•</span></span>
           <span class="marquee-item">Blender 3D <span aria-hidden="true">•</span></span>
           <span class="marquee-item">DaVinci Resolve <span aria-hidden="true">•</span></span>
-          <span class="marquee-item">Reklamfilm <span aria-hidden="true">•</span></span>
           <span class="marquee-item">Färgkorrigering <span aria-hidden="true">•</span></span>
           <span class="marquee-item">Ljudmix <span aria-hidden="true">•</span></span>
-          <span class="marquee-item">Produktrendering <span aria-hidden="true">•</span></span>
           <span class="marquee-item">Lyric videos <span aria-hidden="true">•</span></span>
-          <span class="marquee-item">Drönarmontage <span aria-hidden="true">•</span></span>
-          <span class="marquee-item">Titlar &amp; grafik <span aria-hidden="true">•</span></span>
-          <span class="marquee-item">YouTube <span aria-hidden="true">•</span></span>
-          <span class="marquee-item">Sociala kanaler <span aria-hidden="true">•</span></span>
-          <span class="marquee-item">3D-scener <span aria-hidden="true">•</span></span>
-          <span class="marquee-item">Musikklippning <span aria-hidden="true">•</span></span>
-          <span class="marquee-item">Hybridproduktion <span aria-hidden="true">•</span></span>
           <span class="marquee-item">Linköping <span aria-hidden="true">•</span></span>
-          <span class="marquee-item">På distans i hela landet <span aria-hidden="true">•</span></span>
         </div>
       </div>
     </div>
@@ -1506,7 +1492,6 @@
               </div>
               <span class="case-tag">Motion Graphics / Reklam</span>
             </div>
-            <p class="case-desc">Motion graphics-reklam som visar vad som ingår i DaVinci Resolve Studio.</p>
           </article>
 
           <!-- 02/05 Valorant -->
@@ -1529,7 +1514,6 @@
               </div>
               <span class="case-tag">Kinetic Typography / Motion Graphics</span>
             </div>
-            <p class="case-desc">Kinetisk typografi och motion graphics-montage om Valorant.</p>
           </article>
 
           <!-- 03/05 Yung Lean, Ginseng Strip -->
@@ -1552,7 +1536,6 @@
               </div>
               <span class="case-tag">Lyric Video / Typography</span>
             </div>
-            <p class="case-desc">Rörlig lyric typography-video till Yung Leans Ginseng Strip.</p>
           </article>
 
           <!-- 04/05 Maxpa -->
@@ -1575,7 +1558,6 @@
               </div>
               <span class="case-tag">Motion Graphics / Reklam</span>
             </div>
-            <p class="case-desc">Motion graphics-reklam framtagen för Maxpa.</p>
           </article>
 
           <!-- 05/05 Fyrhjuling -->
@@ -1598,7 +1580,6 @@
               </div>
               <span class="case-tag">Klippning / Drönarmontage</span>
             </div>
-            <p class="case-desc">Montage på en fyrhjuling klippt ihop från flera olika drönarklipp.</p>
           </article>
         </div>
       </div>
@@ -1614,8 +1595,8 @@
           <h2 class="side-project-title" id="stillsdeckTitle">StillsDeck</h2>
         </div>
         <div>
-          <p class="side-project-text">Jag har också gjort StillsDeck, ett bildarkiv med handplockade stillbilder ur film. För dig som letar referenser till ljus, färg och komposition.</p>
-          <a href="https://www.stillsdeck.com/" target="_blank" rel="noopener" class="btn btn--outline">Besök stillsdeck.com <span aria-hidden="true">↗</span></a>
+          <p class="side-project-text">Ett bildarkiv med handplockade stillbilder ur film, för referenser till ljus, färg och komposition.</p>
+          <a href="https://www.stillsdeck.com/" target="_blank" rel="noopener" class="btn btn--outline">Besök stillsdeck.com <span class="ext-arrow" aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
@@ -1632,10 +1613,10 @@
         <div class="about-grid">
           <div class="about-bio reveal">
             <p>
-              Jag heter Jonas Bertilsson och kommer från Linköping. Jag arbetar med videoredigering i DaVinci Resolve samt motion graphics och 3D i Blender.
+              Jag heter Jonas Bertilsson och klipper film, gör motion graphics och 3D från Linköping.
             </p>
             <p class="muted">
-              Fokus ligger alltid på rytm och tydlighet. Hur ett klipp, en typografisk rörelse eller ett ljud bygger rätt känsla i filmen utan onödigt krångel.
+              Fokus ligger på rytm och tydlighet, att varje klipp och rörelse bygger rätt känsla.
             </p>
           </div>
 
@@ -1675,19 +1656,19 @@
           <div class="process-step reveal">
             <span class="process-num">01</span>
             <h3 class="process-title">Material &amp; idé</h3>
-            <p class="process-desc">Vi går igenom vad filmen ska uppnå, tittar på råmaterial eller referenser och sätter riktning och tidsplan.</p>
+            <p class="process-desc">Vi går igenom mål, material och referenser och sätter en tidsplan.</p>
           </div>
 
           <div class="process-step reveal reveal-d1">
             <span class="process-num">02</span>
             <h3 class="process-title">Klippning, motion &amp; 3D</h3>
-            <p class="process-desc">Jag klipper ihop strukturen i DaVinci Resolve och bygger grafik, typografi eller 3D-scener i Blender. Du får utkast för feedback.</p>
+            <p class="process-desc">Jag klipper, bygger grafik eller 3D och skickar utkast för feedback.</p>
           </div>
 
           <div class="process-step reveal reveal-d2">
             <span class="process-num">03</span>
             <h3 class="process-title">Färg, ljud &amp; leverans</h3>
-            <p class="process-desc">När tempot sitter lägger jag färgkorrigering och ljudmix, och exporterar färdiga filer i de format du behöver.</p>
+            <p class="process-desc">Färgkorrigering och ljudmix, sedan färdiga filer i de format du behöver.</p>
           </div>
         </div>
       </div>
@@ -1707,37 +1688,37 @@
           <div class="service-card reveal">
             <span class="service-num">01</span>
             <h3 class="service-name">Videoredigering</h3>
-            <p class="service-desc">Klippning och tempo för reklam, montage, YouTube och sociala kanaler i DaVinci Resolve.</p>
+            <p class="service-desc">Klippning för reklam, montage, YouTube och sociala kanaler.</p>
           </div>
 
           <div class="service-card reveal reveal-d1">
             <span class="service-num">02</span>
             <h3 class="service-name">Motion Graphics</h3>
-            <p class="service-desc">Kinetisk typografi, grafik, titlar och animerade element som förstärker budskapet.</p>
+            <p class="service-desc">Kinetisk typografi, titlar och animerad grafik.</p>
           </div>
 
           <div class="service-card reveal reveal-d2">
             <span class="service-num">03</span>
             <h3 class="service-name">3D &amp; Blender</h3>
-            <p class="service-desc">Produktrendering, 3D-scener och kamerarörelser byggda i Blender.</p>
+            <p class="service-desc">Produktrendering och 3D-scener i Blender.</p>
           </div>
 
           <div class="service-card reveal">
             <span class="service-num">04</span>
             <h3 class="service-name">Färgkorrigering</h3>
-            <p class="service-desc">Matchning av kameror och färgbehandling så att hela filmen håller ihop visuellt.</p>
+            <p class="service-desc">Färgbehandling så att hela filmen håller ihop.</p>
           </div>
 
           <div class="service-card reveal reveal-d1">
             <span class="service-num">05</span>
             <h3 class="service-name">Ljud &amp; rytm</h3>
-            <p class="service-desc">Musikklippning, ljudeffekter och ren dialog som ger filmen rätt energi.</p>
+            <p class="service-desc">Musikklippning, ljudeffekter och ren dialog.</p>
           </div>
 
           <div class="service-card reveal reveal-d2">
             <span class="service-num">06</span>
             <h3 class="service-name">Hybridproduktion</h3>
-            <p class="service-desc">Filmat material kombinerat med motion graphics och 3D i samma produktion.</p>
+            <p class="service-desc">Filmat material kombinerat med grafik och 3D.</p>
           </div>
         </div>
       </div>
@@ -1763,7 +1744,7 @@
               <div class="faq-panel">
                 <div class="faq-panel-inner">
                   <p class="faq-answer">
-                    Boka ett kort samtal eller skicka ett mejl med vad du vill skapa. Vi går igenom omfattning, tidsplan och vilket material som redan finns.
+                    Boka ett kort samtal eller skicka ett mejl om vad du vill skapa.
                   </p>
                 </div>
               </div>
@@ -1777,7 +1758,7 @@
               <div class="faq-panel">
                 <div class="faq-panel-inner">
                   <p class="faq-answer">
-                    En kortare klippning eller motion graphics-video tar ofta några dagar till en vecka. Större projekt med 3D i Blender tar vanligtvis en till tre veckor.
+                    Kortare videor tar ofta några dagar till en vecka. Större projekt med 3D en till tre veckor.
                   </p>
                 </div>
               </div>
@@ -1791,7 +1772,7 @@
               <div class="faq-panel">
                 <div class="faq-panel-inner">
                   <p class="faq-answer">
-                    Du delar materialet via Google Drive, Dropbox eller WeTransfer. Färdiga filmer levereras i valfria format som 16:9, 9:16 eller 1:1.
+                    Via Google Drive, Dropbox eller WeTransfer. Färdiga filmer levereras i 16:9, 9:16 eller 1:1.
                   </p>
                 </div>
               </div>
@@ -1805,7 +1786,7 @@
               <div class="faq-panel">
                 <div class="faq-panel-inner">
                   <p class="faq-answer">
-                    Ja, de flesta projekt sköts helt på distans med snabba avstämningar via länk och mejl. Jag utgår från Linköping men jobbar med kunder i hela landet.
+                    Ja, de flesta projekt sköts på distans. Jag utgår från Linköping men jobbar i hela landet.
                   </p>
                 </div>
               </div>
@@ -1819,7 +1800,7 @@
               <div class="faq-panel">
                 <div class="faq-panel-inner">
                   <p class="faq-answer">
-                    Priset beror på projektets längd, komplexitet och deadline. Hör av dig med en kort beskrivning så får du ett tydligt prisförslag innan vi sätter igång.
+                    Det beror på längd, komplexitet och deadline. Hör av dig så får du ett prisförslag.
                   </p>
                 </div>
               </div>
@@ -1836,7 +1817,7 @@
       <div class="container">
         <div class="contact-center reveal">
           <h2 class="contact-title">Har du ett projekt i åtanke?</h2>
-          <p class="contact-sub">Boka ett kort samtal eller skicka ett mejl direkt.</p>
+          <p class="contact-sub">Boka ett samtal eller mejla direkt.</p>
 
           <button type="button" class="btn btn--primary roll-link js-open-booking">
             <span class="roll-track">
@@ -1853,7 +1834,6 @@
 
         <div class="footer-bar">
           <span>© 2026 Jonas Bertilsson</span>
-          <span>Linköping, Sverige</span>
           <div class="footer-links">
             <a href="https://instagram.com/jonasbertilsson" target="_blank" rel="noopener noreferrer">Instagram</a>
             <a href="https://www.linkedin.com/in/jonas-bertilsson-81289327b/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -2004,6 +1984,8 @@
       }
       fillMarquee();
       window.addEventListener('resize', fillMarquee);
+      /* The font changes the row width once it has loaded */
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fillMarquee);
 
       /* 4. Mobile menu */
       var menuToggle = document.getElementById('menuToggle');
