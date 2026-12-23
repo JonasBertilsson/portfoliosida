@@ -728,7 +728,7 @@
     }
 
     /* ==========================================================================
-       6. 01 / UTVALT ARBETE (5 PROJECTS GRID WITH REAL MP4 + FALLBACK)
+       6. 01 / UTVALT ARBETE (7 PROJECTS GRID WITH REAL MP4 + FALLBACK)
        ========================================================================== */
     .work-grid {
       display: grid;
@@ -736,7 +736,7 @@
       gap: clamp(2rem, 3.5vw, 3rem) clamp(1.5rem, 2.5vw, 2.25rem);
     }
 
-    /* 5th project spans full width on desktop for clean balance */
+    /* Last project spans full width on desktop for clean balance */
     .case-card--wide {
       grid-column: span 2;
     }
@@ -1594,7 +1594,7 @@
     </div>
 
     <!-- ======================================================================
-         01 / UTVALT ARBETE (5 PROJECTS)
+         01 / UTVALT ARBETE (7 PROJECTS)
          ====================================================================== -->
     <section id="arbete" class="section">
       <div class="container">
@@ -1605,7 +1605,51 @@
 
         <div class="work-grid">
           <!-- Korten visar en stillbild från mappen bilder. Videon laddas först när man trycker på Spela. -->
-          <!-- 01/05 DaVinci Studio -->
+          <!-- 01/07 Landa -->
+          <article class="case-card reveal" tabindex="0" role="button" aria-label="Spela Landa"
+            data-title="Landa"
+            data-category="3D / Motion Graphics"
+            data-desc="3D-animation och motion graphics för Landa, ett eSIM för resor."
+            data-src="videos/projekt6.mp4">
+            <div class="case-visual">
+              <img class="case-still" src="bilder/projekt6.webp" width="1200" height="675" alt="Stillbild ur 3D-animation för Landa med texten Landed. No Signal?" loading="lazy" decoding="async" />
+              <span class="case-play-badge">
+                <svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor"><path d="M2.5 1.5L10.5 6L2.5 10.5V1.5Z"/></svg>
+                <span>Spela</span>
+              </span>
+            </div>
+            <div class="case-meta-top">
+              <div class="case-title-group">
+                <span class="case-num">01/07</span>
+                <h3 class="case-title">Landa</h3>
+              </div>
+              <span class="case-tag">3D / Motion Graphics</span>
+            </div>
+          </article>
+
+          <!-- 02/07 MaxPA x ChatGPT -->
+          <article class="case-card reveal reveal-d1" tabindex="0" role="button" aria-label="Spela MaxPA x ChatGPT"
+            data-title="MaxPA x ChatGPT"
+            data-category="Motion Graphics / Produktvideo"
+            data-desc="Motion graphics-video som visar hur MaxPA fungerar i ChatGPT."
+            data-src="videos/projekt7.mp4">
+            <div class="case-visual">
+              <img class="case-still" src="bilder/projekt7.webp" width="1200" height="675" alt="Stillbild ur produktvideo med texten MaxPA finns nu i ChatGPT" loading="lazy" decoding="async" />
+              <span class="case-play-badge">
+                <svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor"><path d="M2.5 1.5L10.5 6L2.5 10.5V1.5Z"/></svg>
+                <span>Spela</span>
+              </span>
+            </div>
+            <div class="case-meta-top">
+              <div class="case-title-group">
+                <span class="case-num">02/07</span>
+                <h3 class="case-title">MaxPA x ChatGPT</h3>
+              </div>
+              <span class="case-tag">Motion Graphics / Produktvideo</span>
+            </div>
+          </article>
+
+          <!-- 03/07 DaVinci Studio -->
           <article class="case-card reveal" tabindex="0" role="button" aria-label="Spela DaVinci Studio"
             data-title="DaVinci Studio"
             data-category="Motion Graphics / Reklam"
@@ -1620,14 +1664,14 @@
             </div>
             <div class="case-meta-top">
               <div class="case-title-group">
-                <span class="case-num">01/05</span>
+                <span class="case-num">03/07</span>
                 <h3 class="case-title">DaVinci Studio</h3>
               </div>
               <span class="case-tag">Motion Graphics / Reklam</span>
             </div>
           </article>
 
-          <!-- 02/05 Valorant -->
+          <!-- 04/07 Valorant -->
           <article class="case-card reveal reveal-d1" tabindex="0" role="button" aria-label="Spela Valorant"
             data-title="Valorant"
             data-category="Kinetic Typography / Motion Graphics"
@@ -1642,14 +1686,14 @@
             </div>
             <div class="case-meta-top">
               <div class="case-title-group">
-                <span class="case-num">02/05</span>
+                <span class="case-num">04/07</span>
                 <h3 class="case-title">Valorant</h3>
               </div>
               <span class="case-tag">Kinetic Typography / Motion Graphics</span>
             </div>
           </article>
 
-          <!-- 03/05 Yung Lean, Ginseng Strip -->
+          <!-- 05/07 Yung Lean, Ginseng Strip -->
           <article class="case-card reveal" tabindex="0" role="button" aria-label="Spela Yung Lean, Ginseng Strip"
             data-title="Yung Lean, Ginseng Strip"
             data-category="Lyric Video / Typography"
@@ -1664,14 +1708,14 @@
             </div>
             <div class="case-meta-top">
               <div class="case-title-group">
-                <span class="case-num">03/05</span>
+                <span class="case-num">05/07</span>
                 <h3 class="case-title">Yung Lean, Ginseng Strip</h3>
               </div>
               <span class="case-tag">Lyric Video / Typography</span>
             </div>
           </article>
 
-          <!-- 04/05 Maxpa -->
+          <!-- 06/07 Maxpa -->
           <article class="case-card reveal reveal-d1" tabindex="0" role="button" aria-label="Spela Maxpa"
             data-title="Maxpa"
             data-category="Motion Graphics / Reklam"
@@ -1686,14 +1730,14 @@
             </div>
             <div class="case-meta-top">
               <div class="case-title-group">
-                <span class="case-num">04/05</span>
+                <span class="case-num">06/07</span>
                 <h3 class="case-title">Maxpa</h3>
               </div>
               <span class="case-tag">Motion Graphics / Reklam</span>
             </div>
           </article>
 
-          <!-- 05/05 Fyrhjuling -->
+          <!-- 07/07 Fyrhjuling -->
           <article class="case-card case-card--wide reveal" tabindex="0" role="button" aria-label="Spela Fyrhjuling"
             data-title="Fyrhjuling"
             data-category="Klippning / Drönarmontage"
@@ -1708,7 +1752,7 @@
             </div>
             <div class="case-meta-top">
               <div class="case-title-group">
-                <span class="case-num">05/05</span>
+                <span class="case-num">07/07</span>
                 <h3 class="case-title">Fyrhjuling</h3>
               </div>
               <span class="case-tag">Klippning / Drönarmontage</span>
