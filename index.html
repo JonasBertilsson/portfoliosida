@@ -265,17 +265,14 @@
       padding-inline: var(--pad-x);
     }
 
-    .section-label {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 500;
-      letter-spacing: 0.02em;
-      color: var(--ink-muted);
-      margin-bottom: 1rem;
-    }
-
-    .dark-section .section-label {
-      color: var(--dark-muted);
+    /* Finns för Google och skärmläsare men syns inte */
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
     }
 
     /* ==========================================================================
@@ -567,11 +564,6 @@
       letter-spacing: -0.03em;
     }
 
-    .mobile-nav-num {
-      font-size: 0.82rem;
-      color: var(--ink-faint);
-    }
-
     .mobile-menu-footer {
       display: flex;
       flex-direction: column;
@@ -728,128 +720,129 @@
     }
 
     /* ==========================================================================
-       6. 01 / UTVALT ARBETE (7 PROJECTS GRID WITH REAL MP4 + FALLBACK)
+       6. UTVALT ARBETE (RULLEN)
        ========================================================================== */
-    .work-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: clamp(2rem, 3.5vw, 3rem) clamp(1.5rem, 2.5vw, 2.25rem);
+    .reel {
+      --reel-radius: 6px;
+      --reel-w: max(20rem, min(70vw, 1180px, (100svh - 250px) * 16 / 9));
+      padding-block: 6px;
+      overflow: hidden;
     }
 
-    /* Last project spans full width on desktop for clean balance */
-    .case-card--wide {
-      grid-column: span 2;
-    }
-
-    .case-card--wide .case-visual {
-      aspect-ratio: 21 / 9;
-    }
-
-    @media (max-width: 780px) {
-      .work-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-      .case-card--wide {
-        grid-column: span 1;
-      }
-      .case-card--wide .case-visual {
-        aspect-ratio: 16 / 9;
-      }
-    }
-
-    .case-card {
-      display: flex;
-      flex-direction: column;
-      cursor: pointer;
-    }
-
-    .case-visual {
+    .reel-list {
       position: relative;
+      height: calc(var(--reel-w) * 9 / 16);
+      touch-action: pan-y;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .reel-list.is-dragging {
+      cursor: grabbing;
+    }
+
+    .reel-item {
+      position: absolute;
+      top: 0;
+      left: calc(50% - var(--reel-w) / 2);
+      width: var(--reel-w);
       aspect-ratio: 16 / 9;
-      border-radius: var(--radius-md);
       overflow: hidden;
       background-color: #141413;
-      border: 1px solid rgba(17, 17, 17, 0.08);
-      margin-bottom: 1rem;
+      border-radius: var(--reel-radius);
+      cursor: inherit;
+      will-change: transform;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    /* Still image. The video itself is loaded only when the lightbox opens */
-    .case-still {
+    .reel-item:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    .reel-still,
+    .reel-clip,
+    .reel-shade {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.75s var(--ease-out-expo);
     }
 
-    .case-card:hover .case-still {
-      transform: scale(1.035);
+    .reel-clip {
+      opacity: 0;
+      transition: opacity 0.35s ease;
     }
 
-    .case-play-badge {
+    .reel-item.is-playing .reel-clip {
+      opacity: 1;
+    }
+
+    .reel-shade {
+      background-color: #0B0B0A;
+      opacity: 0;
+    }
+
+    .reel-play {
       position: absolute;
-      right: 1rem;
-      bottom: 1rem;
-      z-index: 3;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.5rem 0.9rem;
-      border-radius: var(--radius-pill);
-      background-color: rgba(247, 246, 242, 0.92);
-      color: var(--ink);
-      font-size: 0.78rem;
-      font-weight: 500;
-      transition: transform 0.35s var(--ease-out-expo), background-color 0.25s ease;
+      left: 0;
+      bottom: 0;
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      color: var(--dark-ink);
+      background-color: var(--dark-bg);
+      border-top-right-radius: var(--reel-radius);
+      opacity: 0;
+      transition: opacity 0.2s ease;
     }
 
-    .case-card:hover .case-play-badge {
-      transform: translateY(-2px);
-      background-color: #FFFFFF;
+    .reel-item.is-active:hover .reel-play,
+    .reel-item.is-active:focus-visible .reel-play {
+      opacity: 1;
     }
 
-    .case-meta-top {
+    .reel-ticks {
       display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: 0.35rem;
+      justify-content: center;
+      margin-top: 1.25rem;
     }
 
-    .case-title-group {
-      display: flex;
-      align-items: baseline;
-      gap: 0.65rem;
+    .reel-tick {
+      width: 40px;
+      height: 28px;
+      padding: 0 3px;
     }
 
-    .case-num {
-      font-size: 0.78rem;
-      color: var(--ink-faint);
-      font-variant-numeric: tabular-nums;
+    .reel-tick::before {
+      content: "";
+      display: block;
+      height: 2px;
+      background-color: var(--ink);
+      opacity: 0.18;
+      transition: opacity 0.25s ease;
     }
 
-    .case-title {
-      font-size: 1.16rem;
-      font-weight: 500;
-      letter-spacing: -0.025em;
+    .reel-tick:hover::before { opacity: 0.5; }
+    .reel-tick.is-active::before { opacity: 1; }
+
+    .reel-tick:focus-visible {
+      outline: 2px solid var(--ink);
     }
 
-    .case-tag {
-      font-size: 0.8rem;
-      color: var(--ink-muted);
-      white-space: nowrap;
-    }
-
-    /* Long categories go on their own line under the title on small screens */
-    @media (max-width: 560px) {
-      .case-meta-top {
-        flex-direction: column;
-        gap: 0.2rem;
+    @media (hover: none) {
+      .reel-item.is-active .reel-play {
+        opacity: 1;
+        width: 40px;
+        height: 40px;
       }
-      .case-tag {
-        white-space: normal;
-      }
+    }
+
+    @media (max-width: 780px) {
+      .reel { --reel-w: 84vw; }
     }
 
     /* ==========================================================================
@@ -1031,12 +1024,6 @@
 
     .service-card:hover {
       background-color: var(--bg-subtle);
-    }
-
-    .service-num {
-      font-size: 0.78rem;
-      color: var(--ink-faint);
-      font-variant-numeric: tabular-nums;
     }
 
     .service-name {
@@ -1270,12 +1257,15 @@
     }
 
     .modal-box--video {
-      max-width: 920px;
-      background-color: #141413;
-      color: var(--dark-ink);
-      border-color: var(--hairline-dark);
+      max-width: min(1280px, (100svh - 130px) * 16 / 9);
+      max-height: none;
       padding: 0;
-      overflow: hidden;
+      overflow: visible;
+      background: none;
+      color: var(--dark-ink);
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
     }
 
     .modal-backdrop.is-open .modal-box {
@@ -1291,9 +1281,8 @@
     }
 
     .modal-box--video .modal-top {
-      padding: 1.15rem 1.4rem;
-      margin-bottom: 0;
-      border-bottom: 1px solid var(--hairline-dark);
+      justify-content: flex-end;
+      margin-bottom: 12px;
     }
 
     .modal-title {
@@ -1307,10 +1296,6 @@
       font-size: 0.85rem;
       color: var(--ink-muted);
       margin-top: 0.3rem;
-    }
-
-    .modal-box--video .modal-subtitle {
-      color: var(--dark-muted);
     }
 
     .modal-close {
@@ -1330,6 +1315,8 @@
     }
 
     .modal-box--video .modal-close {
+      width: 44px;
+      height: 44px;
       border-color: var(--hairline-dark);
       color: var(--dark-ink);
     }
@@ -1416,6 +1403,8 @@
       aspect-ratio: 16 / 9;
       background-color: #0B0B0A;
       width: 100%;
+      overflow: hidden;
+      border-radius: 6px;
     }
 
     .lightbox-video {
@@ -1425,17 +1414,10 @@
       background-color: #0B0B0A;
     }
 
-    .lightbox-footer {
-      padding: 1.15rem 1.4rem;
-      background-color: #111110;
-      border-top: 1px solid var(--hairline-dark);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      font-size: 0.88rem;
-      color: var(--dark-muted);
+    .lightbox-error {
+      padding-top: 0.9rem;
+      font-size: 0.9rem;
+      color: var(--dark-ink);
     }
   </style>
   <noscript><style>.reveal, .line-reveal { opacity: 1; transform: none; }</style></noscript>
@@ -1518,11 +1500,11 @@
   <!-- Mobile Fullscreen Menu -->
   <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
     <ul class="mobile-nav-list">
-      <li><a href="#arbete" class="mobile-link"><span>Arbete</span><span class="mobile-nav-num">01</span></a></li>
-      <li><a href="#om" class="mobile-link"><span>Om</span><span class="mobile-nav-num">02</span></a></li>
-      <li><a href="#process" class="mobile-link"><span>Process</span><span class="mobile-nav-num">03</span></a></li>
-      <li><a href="#tjanster" class="mobile-link"><span>Tjänster</span><span class="mobile-nav-num">04</span></a></li>
-      <li><a href="#faq" class="mobile-link"><span>FAQ</span><span class="mobile-nav-num">05</span></a></li>
+      <li><a href="#arbete" class="mobile-link"><span>Arbete</span></a></li>
+      <li><a href="#om" class="mobile-link"><span>Om</span></a></li>
+      <li><a href="#process" class="mobile-link"><span>Process</span></a></li>
+      <li><a href="#tjanster" class="mobile-link"><span>Tjänster</span></a></li>
+      <li><a href="#faq" class="mobile-link"><span>FAQ</span></a></li>
     </ul>
     <div class="mobile-menu-footer">
       <button type="button" class="btn btn--primary js-open-booking" style="width: 100%;">Boka ett samtal</button>
@@ -1594,171 +1576,62 @@
     </div>
 
     <!-- ======================================================================
-         01 / UTVALT ARBETE (7 PROJECTS)
+         UTVALT ARBETE (RULLEN)
          ====================================================================== -->
     <section id="arbete" class="section">
       <div class="container">
-        <div class="reveal">
-          <span class="section-label">01 / Utvalt arbete</span>
-          <h2 class="section-heading">Projekt i urval</h2>
+        <h2 class="section-heading reveal">Projekt i urval</h2>
+      </div>
+
+      <!-- Rullen: dra i sidled, tryck på mitten för att spela.
+           Bilderna ligger i mappen bilder, korta tysta klipp i videos/smygtitt.
+           Hela videon laddas först när man trycker. Ny video: lägg till en knapp till, resten sköter sig själv. -->
+      <div class="reel" id="reel" role="group" aria-label="Videoprojekt">
+        <div class="reel-list">
+          <button type="button" class="reel-item" aria-label="Spela Landa" data-title="Landa" data-src="videos/projekt6.mp4">
+            <img class="reel-still" src="bilder/projekt6.webp" width="1200" height="675" alt="Stillbild ur 3D-animation för Landa med texten Landed. No Signal?" loading="lazy" decoding="async" draggable="false" />
+            <video class="reel-clip" data-src="videos/smygtitt/projekt6.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+            <span class="reel-shade"></span>
+            <span class="reel-play"><svg width="14" height="14" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2.5 1.5L10.5 6L2.5 10.5V1.5Z"/></svg></span>
+          </button>
+          <button type="button" class="reel-item" aria-label="Spela MaxPA x ChatGPT" data-title="MaxPA x ChatGPT" data-src="videos/projekt7.mp4">
+            <img class="reel-still" src="bilder/projekt7.webp" width="1200" height="675" alt="Stillbild ur produktvideo med texten MaxPA finns nu i ChatGPT" loading="lazy" decoding="async" draggable="false" />
+            <video class="reel-clip" data-src="videos/smygtitt/projekt7.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+            <span class="reel-shade"></span>
+            <span class="reel-play"><svg width="14" height="14" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2.5 1.5L10.5 6L2.5 10.5V1.5Z"/></svg></span>
+          </button>
+          <button type="button" class="reel-item" aria-label="Spela DaVinci Studio" data-title="DaVinci Studio" data-src="videos/projekt1.mp4">
+            <img class="reel-still" src="bilder/projekt1.webp" width="1200" height="675" alt="Stillbild ur motion graphics-reklam för DaVinci Resolve Studio" loading="lazy" decoding="async" draggable="false" />
+            <video class="reel-clip" data-src="videos/smygtitt/projekt1.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+            <span class="reel-shade"></span>
+            <span class="reel-play"><svg width="14" height="14" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2.5 1.5L10.5 6L2.5 10.5V1.5Z"/></svg></span>
+          </button>
+          <button type="button" class="reel-item" aria-label="Spela Valorant" data-title="Valorant" data-src="videos/projekt2.mp4">
+            <img class="reel-still" src="bilder/projekt2.webp" width="1200" height="675" alt="Stillbild ur montage med kinetisk typografi om Valorant" loading="lazy" decoding="async" draggable="false" />
+            <video class="reel-clip" data-src="videos/smygtitt/projekt2.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+            <span class="reel-shade"></span>
+            <span class="reel-play"><svg width="14" height="14" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2.5 1.5L10.5 6L2.5 10.5V1.5Z"/></svg></span>
+          </button>
+          <button type="button" class="reel-item" aria-label="Spela Yung Lean, Ginseng Strip" data-title="Yung Lean, Ginseng Strip" data-src="videos/projekt3.mp4">
+            <img class="reel-still" src="bilder/projekt3.webp" width="1200" height="675" alt="Stillbild ur lyric video till Yung Lean, Ginseng Strip" loading="lazy" decoding="async" draggable="false" />
+            <video class="reel-clip" data-src="videos/smygtitt/projekt3.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+            <span class="reel-shade"></span>
+            <span class="reel-play"><svg width="14" height="14" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2.5 1.5L10.5 6L2.5 10.5V1.5Z"/></svg></span>
+          </button>
+          <button type="button" class="reel-item" aria-label="Spela Maxpa" data-title="Maxpa" data-src="videos/projekt4.mp4">
+            <img class="reel-still" src="bilder/projekt4.webp" width="1200" height="675" alt="Stillbild ur motion graphics-reklam för Maxpa" loading="lazy" decoding="async" draggable="false" />
+            <video class="reel-clip" data-src="videos/smygtitt/projekt4.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+            <span class="reel-shade"></span>
+            <span class="reel-play"><svg width="14" height="14" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2.5 1.5L10.5 6L2.5 10.5V1.5Z"/></svg></span>
+          </button>
+          <button type="button" class="reel-item" aria-label="Spela Fyrhjuling" data-title="Fyrhjuling" data-src="videos/projekt5.mp4">
+            <img class="reel-still" src="bilder/projekt5.webp" width="1600" height="900" alt="Stillbild ur drönarmontage med en fyrhjuling" loading="lazy" decoding="async" draggable="false" />
+            <video class="reel-clip" data-src="videos/smygtitt/projekt5.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+            <span class="reel-shade"></span>
+            <span class="reel-play"><svg width="14" height="14" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2.5 1.5L10.5 6L2.5 10.5V1.5Z"/></svg></span>
+          </button>
         </div>
-
-        <div class="work-grid">
-          <!-- Korten visar en stillbild från mappen bilder. Videon laddas först när man trycker på Spela. -->
-          <!-- 01/07 Landa -->
-          <article class="case-card reveal" tabindex="0" role="button" aria-label="Spela Landa"
-            data-title="Landa"
-            data-category="3D / Motion Graphics"
-            data-desc="3D-animation och motion graphics för Landa, ett eSIM för resor."
-            data-src="videos/projekt6.mp4">
-            <div class="case-visual">
-              <img class="case-still" src="bilder/projekt6.webp" width="1200" height="675" alt="Stillbild ur 3D-animation för Landa med texten Landed. No Signal?" loading="lazy" decoding="async" />
-              <span class="case-play-badge">
-                <svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor"><path d="M2.5 1.5L10.5 6L2.5 10.5V1.5Z"/></svg>
-                <span>Spela</span>
-              </span>
-            </div>
-            <div class="case-meta-top">
-              <div class="case-title-group">
-                <span class="case-num">01/07</span>
-                <h3 class="case-title">Landa</h3>
-              </div>
-              <span class="case-tag">3D / Motion Graphics</span>
-            </div>
-          </article>
-
-          <!-- 02/07 MaxPA x ChatGPT -->
-          <article class="case-card reveal reveal-d1" tabindex="0" role="button" aria-label="Spela MaxPA x ChatGPT"
-            data-title="MaxPA x ChatGPT"
-            data-category="Motion Graphics / Produktvideo"
-            data-desc="Motion graphics-video som visar hur MaxPA fungerar i ChatGPT."
-            data-src="videos/projekt7.mp4">
-            <div class="case-visual">
-              <img class="case-still" src="bilder/projekt7.webp" width="1200" height="675" alt="Stillbild ur produktvideo med texten MaxPA finns nu i ChatGPT" loading="lazy" decoding="async" />
-              <span class="case-play-badge">
-                <svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor"><path d="M2.5 1.5L10.5 6L2.5 10.5V1.5Z"/></svg>
-                <span>Spela</span>
-              </span>
-            </div>
-            <div class="case-meta-top">
-              <div class="case-title-group">
-                <span class="case-num">02/07</span>
-                <h3 class="case-title">MaxPA x ChatGPT</h3>
-              </div>
-              <span class="case-tag">Motion Graphics / Produktvideo</span>
-            </div>
-          </article>
-
-          <!-- 03/07 DaVinci Studio -->
-          <article class="case-card reveal" tabindex="0" role="button" aria-label="Spela DaVinci Studio"
-            data-title="DaVinci Studio"
-            data-category="Motion Graphics / Reklam"
-            data-desc="Motion graphics-reklam som visar vad som ingår i DaVinci Resolve Studio."
-            data-src="videos/projekt1.mp4">
-            <div class="case-visual">
-              <img class="case-still" src="bilder/projekt1.webp" width="1200" height="675" alt="Stillbild ur motion graphics-reklam för DaVinci Resolve Studio" loading="lazy" decoding="async" />
-              <span class="case-play-badge">
-                <svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor"><path d="M2.5 1.5L10.5 6L2.5 10.5V1.5Z"/></svg>
-                <span>Spela</span>
-              </span>
-            </div>
-            <div class="case-meta-top">
-              <div class="case-title-group">
-                <span class="case-num">03/07</span>
-                <h3 class="case-title">DaVinci Studio</h3>
-              </div>
-              <span class="case-tag">Motion Graphics / Reklam</span>
-            </div>
-          </article>
-
-          <!-- 04/07 Valorant -->
-          <article class="case-card reveal reveal-d1" tabindex="0" role="button" aria-label="Spela Valorant"
-            data-title="Valorant"
-            data-category="Kinetic Typography / Motion Graphics"
-            data-desc="Kinetisk typografi och motion graphics-montage om Valorant."
-            data-src="videos/projekt2.mp4">
-            <div class="case-visual">
-              <img class="case-still" src="bilder/projekt2.webp" width="1200" height="675" alt="Stillbild ur montage med kinetisk typografi om Valorant" loading="lazy" decoding="async" />
-              <span class="case-play-badge">
-                <svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor"><path d="M2.5 1.5L10.5 6L2.5 10.5V1.5Z"/></svg>
-                <span>Spela</span>
-              </span>
-            </div>
-            <div class="case-meta-top">
-              <div class="case-title-group">
-                <span class="case-num">04/07</span>
-                <h3 class="case-title">Valorant</h3>
-              </div>
-              <span class="case-tag">Kinetic Typography / Motion Graphics</span>
-            </div>
-          </article>
-
-          <!-- 05/07 Yung Lean, Ginseng Strip -->
-          <article class="case-card reveal" tabindex="0" role="button" aria-label="Spela Yung Lean, Ginseng Strip"
-            data-title="Yung Lean, Ginseng Strip"
-            data-category="Lyric Video / Typography"
-            data-desc="Rörlig lyric typography-video till Yung Leans Ginseng Strip."
-            data-src="videos/projekt3.mp4">
-            <div class="case-visual">
-              <img class="case-still" src="bilder/projekt3.webp" width="1200" height="675" alt="Stillbild ur lyric video till Yung Lean, Ginseng Strip" loading="lazy" decoding="async" />
-              <span class="case-play-badge">
-                <svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor"><path d="M2.5 1.5L10.5 6L2.5 10.5V1.5Z"/></svg>
-                <span>Spela</span>
-              </span>
-            </div>
-            <div class="case-meta-top">
-              <div class="case-title-group">
-                <span class="case-num">05/07</span>
-                <h3 class="case-title">Yung Lean, Ginseng Strip</h3>
-              </div>
-              <span class="case-tag">Lyric Video / Typography</span>
-            </div>
-          </article>
-
-          <!-- 06/07 Maxpa -->
-          <article class="case-card reveal reveal-d1" tabindex="0" role="button" aria-label="Spela Maxpa"
-            data-title="Maxpa"
-            data-category="Motion Graphics / Reklam"
-            data-desc="Motion graphics-reklam framtagen för Maxpa."
-            data-src="videos/projekt4.mp4">
-            <div class="case-visual">
-              <img class="case-still" src="bilder/projekt4.webp" width="1200" height="675" alt="Stillbild ur motion graphics-reklam för Maxpa" loading="lazy" decoding="async" />
-              <span class="case-play-badge">
-                <svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor"><path d="M2.5 1.5L10.5 6L2.5 10.5V1.5Z"/></svg>
-                <span>Spela</span>
-              </span>
-            </div>
-            <div class="case-meta-top">
-              <div class="case-title-group">
-                <span class="case-num">06/07</span>
-                <h3 class="case-title">Maxpa</h3>
-              </div>
-              <span class="case-tag">Motion Graphics / Reklam</span>
-            </div>
-          </article>
-
-          <!-- 07/07 Fyrhjuling -->
-          <article class="case-card case-card--wide reveal" tabindex="0" role="button" aria-label="Spela Fyrhjuling"
-            data-title="Fyrhjuling"
-            data-category="Klippning / Drönarmontage"
-            data-desc="Montage på en fyrhjuling klippt ihop från flera olika drönarklipp."
-            data-src="videos/projekt5.mp4">
-            <div class="case-visual">
-              <img class="case-still" src="bilder/projekt5.webp" width="1600" height="900" alt="Stillbild ur drönarmontage med en fyrhjuling" loading="lazy" decoding="async" />
-              <span class="case-play-badge">
-                <svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor"><path d="M2.5 1.5L10.5 6L2.5 10.5V1.5Z"/></svg>
-                <span>Spela</span>
-              </span>
-            </div>
-            <div class="case-meta-top">
-              <div class="case-title-group">
-                <span class="case-num">07/07</span>
-                <h3 class="case-title">Fyrhjuling</h3>
-              </div>
-              <span class="case-tag">Klippning / Drönarmontage</span>
-            </div>
-          </article>
-        </div>
+        <div class="reel-ticks"></div>
       </div>
     </section>
 
@@ -1768,7 +1641,6 @@
     <section id="stillsdeck" class="side-project" aria-labelledby="stillsdeckTitle">
       <div class="container side-project-inner reveal">
         <div>
-          <span class="section-label">Eget projekt</span>
           <h2 class="side-project-title" id="stillsdeckTitle">StillsDeck</h2>
         </div>
         <div>
@@ -1783,9 +1655,7 @@
          ====================================================================== -->
     <section id="om" class="section section--bordered">
       <div class="container">
-        <div class="reveal">
-          <span class="section-label">02 / Om mig</span>
-        </div>
+        <h2 class="visually-hidden">Om mig</h2>
 
         <div class="about-grid">
           <div class="about-bio reveal">
@@ -1825,7 +1695,6 @@
     <section id="process" class="section dark-section">
       <div class="container">
         <div class="reveal">
-          <span class="section-label">03 / Process</span>
           <h2 class="section-heading">Så går det till</h2>
         </div>
 
@@ -1857,43 +1726,36 @@
     <section id="tjanster" class="section">
       <div class="container">
         <div class="reveal">
-          <span class="section-label">04 / Tjänster</span>
           <h2 class="section-heading">Det jag hjälper till med</h2>
         </div>
 
         <div class="services-grid">
           <div class="service-card reveal">
-            <span class="service-num">01</span>
             <h3 class="service-name">Videoredigering</h3>
             <p class="service-desc">Klippning för reklam, montage, YouTube och sociala kanaler.</p>
           </div>
 
           <div class="service-card reveal reveal-d1">
-            <span class="service-num">02</span>
             <h3 class="service-name">Motion Graphics</h3>
             <p class="service-desc">Kinetisk typografi, titlar och animerad grafik.</p>
           </div>
 
           <div class="service-card reveal reveal-d2">
-            <span class="service-num">03</span>
             <h3 class="service-name">3D &amp; Blender</h3>
             <p class="service-desc">Produktrendering och 3D-scener i Blender.</p>
           </div>
 
           <div class="service-card reveal">
-            <span class="service-num">04</span>
             <h3 class="service-name">Färgkorrigering</h3>
             <p class="service-desc">Färgbehandling så att hela filmen håller ihop.</p>
           </div>
 
           <div class="service-card reveal reveal-d1">
-            <span class="service-num">05</span>
             <h3 class="service-name">Ljud &amp; rytm</h3>
             <p class="service-desc">Musikklippning, ljudeffekter och ren dialog.</p>
           </div>
 
           <div class="service-card reveal reveal-d2">
-            <span class="service-num">06</span>
             <h3 class="service-name">Hybridproduktion</h3>
             <p class="service-desc">Filmat material kombinerat med grafik och 3D.</p>
           </div>
@@ -1908,7 +1770,6 @@
       <div class="container">
         <div class="faq-layout">
           <div class="reveal">
-            <span class="section-label">05 / Vanliga frågor</span>
             <h2 class="section-heading" style="margin-bottom: 0;">Bra att veta</h2>
           </div>
 
@@ -2075,13 +1936,9 @@
   <!-- ========================================================================
        MODAL 2: VIDEO LIGHTBOX
        ======================================================================== -->
-  <div class="modal-backdrop" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle" aria-hidden="true">
+  <div class="modal-backdrop" id="videoModal" role="dialog" aria-modal="true" aria-label="Video" aria-hidden="true">
     <div class="modal-box modal-box--video">
       <div class="modal-top">
-        <div>
-          <h3 class="modal-title" id="videoModalTitle">Projekt</h3>
-          <p class="modal-subtitle" id="videoModalCategory">Kategori</p>
-        </div>
         <button type="button" class="modal-close" id="closeVideoBtn" aria-label="Stäng spelare">
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3l8 8M11 3l-8 8"/></svg>
         </button>
@@ -2091,9 +1948,7 @@
         <video class="lightbox-video" id="lightboxVideo" controls playsinline preload="none"></video>
       </div>
 
-      <div class="lightbox-footer">
-        <span id="videoModalDesc">Beskrivning</span>
-      </div>
+      <p class="lightbox-error" id="videoModalError" role="alert" hidden>Videon kunde inte laddas. Kontrollera din anslutning och försök igen.</p>
     </div>
   </div>
 
@@ -2338,16 +2193,13 @@
       /* 9. Video Lightbox Modal */
       var videoModal = document.getElementById('videoModal');
       var closeVideoBtn = document.getElementById('closeVideoBtn');
-      var videoModalTitle = document.getElementById('videoModalTitle');
-      var videoModalCategory = document.getElementById('videoModalCategory');
-      var videoModalDesc = document.getElementById('videoModalDesc');
+      var videoModalError = document.getElementById('videoModalError');
       var lightboxVideo = document.getElementById('lightboxVideo');
 
       function openVideoModal(card) {
-        videoModalTitle.textContent = card.dataset.title || 'Projekt';
-        videoModalCategory.textContent = card.dataset.category || '';
-        videoModalDesc.textContent = card.dataset.desc || '';
-        lightboxVideo.poster = card.querySelector('.case-still').getAttribute('src');
+        videoModal.setAttribute('aria-label', card.dataset.title || 'Video');
+        videoModalError.hidden = true;
+        lightboxVideo.poster = card.querySelector('.reel-still').getAttribute('src');
         lightboxVideo.src = card.dataset.src || '';
 
         openModal(videoModal, closeVideoBtn);
@@ -2363,23 +2215,183 @@
         lightboxVideo.removeAttribute('src');
         lightboxVideo.load();
         closeModal(videoModal);
+        if (reelVisible) reelPreview(reelItems[reelIndex()]);
       }
 
       lightboxVideo.addEventListener('error', function () {
         if (lightboxVideo.getAttribute('src')) {
-          videoModalDesc.textContent = 'Videon kunde inte laddas. Kontrollera din anslutning och försök igen.';
+          videoModalError.hidden = false;
         }
       });
 
-      document.querySelectorAll('.case-card').forEach(function (card) {
-        card.addEventListener('click', function () { openVideoModal(card); });
-        card.addEventListener('keydown', function (e) {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            openVideoModal(card);
+      /* 10. Rullen: går runt utan slut. Dra, klicka på sidorna, piltangenter eller strecken */
+      var reelList = document.querySelector('.reel-list');
+      var reelItems = Array.prototype.slice.call(reelList.querySelectorAll('.reel-item'));
+      var reelTicksBox = document.querySelector('.reel-ticks');
+      var reelCount = reelItems.length;
+      var calmMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      var saveData = !!(navigator.connection && navigator.connection.saveData);
+      var reelPos = 0, reelTarget = 0, reelFrame = 0;
+      var reelDrag = null, reelMoved = false, reelPlaying = null, reelVisible = false;
+
+      var reelTicks = reelItems.map(function (item, i) {
+        var tick = document.createElement('button');
+        tick.type = 'button';
+        tick.className = 'reel-tick';
+        tick.setAttribute('aria-label', 'Visa ' + item.dataset.title);
+        tick.addEventListener('click', function () { reelGoTo(i); });
+        reelTicksBox.appendChild(tick);
+        return tick;
+      });
+
+      /* Kortaste vägen runt till en video */
+      function reelWrap(d) {
+        return ((d + reelCount / 2) % reelCount + reelCount) % reelCount - reelCount / 2;
+      }
+      function reelIndex() {
+        return ((Math.round(reelTarget) % reelCount) + reelCount) % reelCount;
+      }
+
+      function drawReel() {
+        var step = reelItems[0].offsetWidth * 0.94 + 14;
+        reelItems.forEach(function (item, i) {
+          var d = reelWrap(i - reelPos);
+          var away = Math.min(Math.abs(d), 1);
+          item.style.transform = 'translateX(' + (d * step) + 'px) scale(' + (1 - away * 0.12) + ')';
+          item.style.visibility = Math.abs(d) > 2.4 ? 'hidden' : '';
+          item.querySelector('.reel-shade').style.opacity = away * 0.45;
+        });
+      }
+
+      function reelTick() {
+        reelFrame = 0;
+        var left = reelTarget - reelPos;
+        if (Math.abs(left) < 0.0008 || calmMotion.matches) reelPos = reelTarget;
+        else reelPos += left * (reelDrag ? 0.45 : 0.13);
+        drawReel();
+        if (reelPos !== reelTarget) kickReel();
+      }
+      function kickReel() {
+        if (!reelFrame) reelFrame = requestAnimationFrame(reelTick);
+      }
+
+      /* Kort klipp utan ljud på videon i mitten, bara när rullen syns */
+      function reelPreview(item) {
+        if (item === reelPlaying) return;
+        if (reelPlaying) {
+          reelPlaying.classList.remove('is-playing');
+          reelPlaying.querySelector('.reel-clip').pause();
+        }
+        reelPlaying = null;
+        if (!item || calmMotion.matches || saveData) return;
+        reelPlaying = item;
+        var clip = item.querySelector('.reel-clip');
+        clip.muted = true;
+        if (!clip.getAttribute('src')) clip.src = clip.dataset.src;
+        else clip.currentTime = 0;
+        var started = clip.play();
+        if (started) {
+          started.then(function () {
+            if (reelPlaying === item) item.classList.add('is-playing');
+          }).catch(function () {});
+        }
+      }
+
+      function settleReel() {
+        reelTarget = Math.round(reelTarget);
+        var now = reelIndex();
+        reelItems.forEach(function (item, i) { item.classList.toggle('is-active', i === now); });
+        reelTicks.forEach(function (tick, i) {
+          tick.classList.toggle('is-active', i === now);
+          tick.setAttribute('aria-current', String(i === now));
+        });
+        if (reelVisible) reelPreview(reelItems[now]);
+        kickReel();
+      }
+      function reelGoTo(i) {
+        reelTarget += reelWrap(i - reelTarget);
+        settleReel();
+      }
+
+      reelList.addEventListener('pointerdown', function (e) {
+        if (e.button !== 0) return;
+        reelDrag = { id: e.pointerId, x: e.clientX, start: reelTarget, time: performance.now() };
+        reelMoved = false;
+      });
+      window.addEventListener('pointermove', function (e) {
+        if (!reelDrag || e.pointerId !== reelDrag.id) return;
+        var dx = e.clientX - reelDrag.x;
+        if (!reelMoved && Math.abs(dx) > 6) {
+          reelMoved = true;
+          reelList.classList.add('is-dragging');
+        }
+        if (reelMoved) {
+          reelTarget = reelDrag.start - dx / reelItems[0].offsetWidth;
+          kickReel();
+        }
+      });
+      function endReelDrag(e) {
+        if (!reelDrag || e.pointerId !== reelDrag.id) return;
+        var drag = reelDrag;
+        var dx = e.clientX - drag.x;
+        reelDrag = null;
+        reelList.classList.remove('is-dragging');
+        if (!reelMoved) return;
+        /* Ett snabbt svep räcker för att byta video */
+        if (e.type === 'pointerup' && performance.now() - drag.time < 350 && Math.abs(dx) > 30 && Math.round(reelTarget) === drag.start) {
+          reelTarget = drag.start - (dx > 0 ? 1 : -1);
+        }
+        settleReel();
+        /* Klicket som kommer direkt efter ett drag ska inte öppna videon */
+        setTimeout(function () { reelMoved = false; }, 0);
+      }
+      window.addEventListener('pointerup', endReelDrag);
+      window.addEventListener('pointercancel', endReelDrag);
+
+      /* Svep i sidled på styrplatta */
+      var reelWheelWait = 0;
+      reelList.addEventListener('wheel', function (e) {
+        if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+        e.preventDefault();
+        if (performance.now() < reelWheelWait || Math.abs(e.deltaX) < 8) return;
+        reelWheelWait = performance.now() + 450;
+        reelTarget = Math.round(reelTarget) + (e.deltaX > 0 ? 1 : -1);
+        settleReel();
+      }, { passive: false });
+
+      reelList.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        reelTarget = Math.round(reelTarget) + (e.key === 'ArrowRight' ? 1 : -1);
+        settleReel();
+        drawReel();
+        reelItems[reelIndex()].style.visibility = '';
+        reelItems[reelIndex()].focus({ preventScroll: true });
+      });
+
+      reelItems.forEach(function (item, i) {
+        item.addEventListener('click', function () {
+          if (reelMoved) return;
+          if (i !== reelIndex()) {
+            reelGoTo(i);
+            return;
           }
+          reelPreview(null);
+          openVideoModal(item);
+        });
+        item.addEventListener('focus', function () {
+          if (item.matches(':focus-visible') && i !== reelIndex()) reelGoTo(i);
         });
       });
+
+      window.addEventListener('resize', drawReel);
+      new IntersectionObserver(function (entries) {
+        reelVisible = entries[entries.length - 1].isIntersecting;
+        var playerOpen = videoModal.classList.contains('is-open');
+        reelPreview(reelVisible && !playerOpen ? reelItems[reelIndex()] : null);
+      }, { threshold: 0.35 }).observe(reelList);
+      settleReel();
+      drawReel();
 
       closeVideoBtn.addEventListener('click', closeVideoModal);
       videoModal.addEventListener('click', function (e) {
